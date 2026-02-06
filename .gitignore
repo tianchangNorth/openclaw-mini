@@ -3,3 +3,5 @@ dist/
 .mini-agent/
 *.log
 .DS_Store
+
+.openclaw-mini/sessions

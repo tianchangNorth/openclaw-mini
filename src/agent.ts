@@ -50,6 +50,8 @@ export interface AgentConfig {
   apiKey: string;
   /** 模型 ID */
   model?: string;
+  /** API Base URL (用于 MiniMax 等第三方 API) */
+  baseURL?: string;
   /** Agent ID（默认 main） */
   agentId?: string;
   /** 系统提示 */
@@ -176,7 +178,10 @@ export class Agent {
   private enableHeartbeat: boolean;
 
   constructor(config: AgentConfig) {
-    this.client = new Anthropic({ apiKey: config.apiKey });
+    this.client = new Anthropic({
+      apiKey: config.apiKey,
+      baseURL: config.baseURL,
+    });
     this.model = config.model ?? "claude-sonnet-4-20250514";
     this.agentId = normalizeAgentId(config.agentId ?? "main");
     this.baseSystemPrompt = config.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;

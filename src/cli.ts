@@ -48,6 +48,8 @@ async function main() {
     readFlag(args, "--agent") ??
     process.env.OPENCLAW_MINI_AGENT_ID ??
     "main";
+  const model = readFlag(args, "--model") ?? process.env.ANTHROPIC_MODEL;
+  const baseURL = readFlag(args, "--base-url") ?? process.env.ANTHROPIC_BASE_URL;
   const sessionId = resolveSessionIdArg(args) || `session-${Date.now()}`;
   const workspaceDir = process.cwd();
   const sessionKey = resolveSessionKey({ agentId, sessionId });
@@ -55,6 +57,8 @@ async function main() {
   console.log(color("\n🤖 Mini Agent", "cyan"));
   console.log(color(`会话: ${sessionKey}`, "dim"));
   console.log(color(`Agent: ${agentId}`, "dim"));
+  console.log(color(`模型: ${model ?? "默认"}`, "dim"));
+  console.log(color(`API: ${baseURL ?? "https://api.anthropic.com"}`, "dim"));
   console.log(color(`目录: ${workspaceDir}`, "dim"));
   console.log(color("输入 /help 查看命令，Ctrl+C 退出\n", "dim"));
 
@@ -62,6 +66,8 @@ async function main() {
     apiKey,
     agentId,
     workspaceDir,
+    model,
+    baseURL,
   });
 
   // 仅追踪当前会话的运行，避免多会话事件串台
@@ -287,6 +293,11 @@ async function handleCommand(cmd: string, agent: Agent, sessionKey: string) {
   /history  显示会话历史
   /sessions 列出所有会话
   /quit     退出
+
+CLI 参数:
+  --agent <name>   指定 Agent ID
+  --model <name>   指定模型 (如 MiniMax-M2.1)
+  --base-url <url> 指定 API 端点 (用于 MiniMax 等第三方 API)
 `);
       break;
 
